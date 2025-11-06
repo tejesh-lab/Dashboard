@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DashBoard</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <section>
+    <div class="header">
+        <div class="logo">My Dashboard</div>
+        <div class="userinfo">
+            <label>TEJESH</label>
+            <img src="images/icons8-logout-32.png" alt=""/>
+        </div>
+    </div>
+    <div class="menu">
+        <nav>
+            <ul>
+                <li class="active" onclick="loadmodules(1)"><img src="/images/icons8-half-orange-48.png" alt=""/>Dashboard</li>
+                <li onclick="loadmodules(2)"><img src="images/download.jpeg" alt=""/>USERS</li>
+                <li onclick="loadmodules(3)"><img src="images/profile.png" alt=""/>MY PROFILE</li>
+                <li onclick="loadmodules(4)"><img src="images/settings.png" alt=""/>SETTINGS</li>
+            </ul>
+        </nav>
+    </div>
+    <div class="workspace">
+        <iframe src="dashboard.html" id="ifrm"></iframe>
+    </div>
+    <div class="footer">footer</div>
+    </section>
+</body>
+
+<script>
+    function loadmodules(mid){
+        const menuItems = document.querySelectorAll('section .menu nav ul li');
+            //remove active on the li tag
+            for(li of menuItems)
+                li.classList.remove('active');
+
+                //Add active on the li tag which is selected by the user
+                event.currentTarget.classList.add('active');
+
+
+        switch(mid){
+            case 1:
+                ifrm.src = "dashboard.html";
+                break;
+            case 2:
+                ifrm.src = "users.html";
+                break;
+            case 3:
+                ifrm.src = "myprofile.html";
+                break;
+            case 4:
+                ifrm.src = "settings.html";
+                break;
+        }
+    }
+
+</script>
+
+</html>
